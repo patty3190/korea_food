@@ -10,3 +10,10 @@
 - `index.html` — 網頁內容
 - `style.css` — 樣式
 - `script.js` — 語言切換與菜單資料
+
+## 發佈到 Cloudflare
+在這個資料夾執行：
+
+    npx wrangler deploy
+
+網址：https://korea-food.fly-dance.workers.dev
