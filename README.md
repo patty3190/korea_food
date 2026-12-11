@@ -11,9 +11,11 @@
 - `style.css` — 樣式
 - `script.js` — 語言切換與菜單資料
 
-## 發佈到 Cloudflare
-在這個資料夾執行：
+## 發佈到 Cloudflare Pages
+網址：https://korea-food-6k1.pages.dev
 
-    npx wrangler deploy
+重新發佈：把 index.html、style.css、script.js 複製到一個暫存資料夾（例如 public），再執行：
 
-網址：https://korea-food.fly-dance.workers.dev
+    npx wrangler pages deploy public --project-name korea-food --branch main
+
+（舊的 Workers 網址 https://korea-food.fly-dance.workers.dev 仍存在，用 `npx wrangler deploy` 更新。）
