@@ -313,7 +313,13 @@ window.addEventListener("load", () => setTimeout(() => document.getElementById("
 (function init() {
   const q = new URLSearchParams(location.search).get("lang");
   let saved = null; try { saved = localStorage.getItem("dsg-lang"); } catch (e) {}
-  const nav = (navigator.language || "").toLowerCase();
-  const guess = nav.startsWith("ko") ? "ko" : nav.startsWith("en") ? "en" : "zh";
+  const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+  let guess = "zh";
+  for (const l of langs) {
+    const n = (l || "").toLowerCase();
+    if (n.startsWith("ko")) { guess = "ko"; break; }
+    if (n.startsWith("en")) { guess = "en"; break; }
+    if (n.startsWith("zh")) { guess = "zh"; break; }
+  }
   setLang(q || saved || guess);
 })();
